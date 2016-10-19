@@ -21,6 +21,10 @@ I assume that you have a file with the list of your 4D functional files in stand
     # Take the mean of the masks
     # (i.e., proportion of subjects with value in each voxel)
     3dMean -prefix group_prop_subjs.nii.gz ${maskdir}/mask*.nii.gz
+      
+    # Note: you may also want to concatenate all the subject masks together to view them
+    # Here's how you could do that (optional!)
+    fslmerge -t ${maskdir}/subject_masks.nii.gz ${maskdir}/mask*.nii.gz
 
     # Get voxels with all subjects having a value
     3dcalc -a group_prop_subjs.nii.gz -expr 'equals(a,1)' -prefix ${mask_file}
