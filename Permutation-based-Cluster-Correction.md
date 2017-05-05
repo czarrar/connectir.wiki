@@ -1,6 +1,6 @@
 You can check out the two needed scripts on this page: https://gist.github.com/czarrar/0e620cf64a975380cdc2. You can run as follows (the script works with either ROI-based or voxel-based data). You need to make sure that when running `connectir_mdmr.R`, you use the --save-perms options as the permuted results are used for the cluster correction.
 
-./le_correcter.R ${distance_directory} ${mdmr_directory}
+`./le_correcter.R ${distance_directory} ${mdmr_directory}`
 
 * Where distance_directory is the full path to the subject distances directory and mdmr_directory is the full path to the MDMR directory.
 * This will create a new directory called cluster_correct_v05_c05 (voxel level threshold of p < 0.05 and cluster level threshold of p < 0.05) within the mdmr directory you input.
